@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const SECRET = process.env.ADMIN_SECRET || "change-me-in-production-please";
+const IS_PROD = process.env.NODE_ENV === "production";
+const SECRET = process.env.ADMIN_SECRET || (IS_PROD ? "" : "dev-local-secret-only");
 const SESSION_COOKIE = "admin_session";
 
-// Web Crypto-based HMAC verification (Edge-compatible)
 async function hmacSign(data: string): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey(
@@ -20,18 +20,28 @@ async function hmacSign(data: string): Promise<string> {
     .join("");
 }
 
+function constantTimeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < a.length; i++) {
+    mismatch |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return mismatch === 0;
+}
+
 async function verifySessionToken(token: string): Promise<boolean> {
   try {
+    if (!SECRET) return false;
     const [payloadB64, signature] = token.split(".");
     if (!payloadB64 || !signature) return false;
 
     const payload = atob(payloadB64);
     const expectedSig = await hmacSign(payload);
 
-    if (signature !== expectedSig) return false;
+    if (!constantTimeEqual(signature, expectedSig)) return false;
 
     const data = JSON.parse(payload);
-    if (data.exp < Date.now()) return false;
+    if (typeof data.exp !== "number" || data.exp < Date.now()) return false;
     if (data.role !== "admin") return false;
 
     return true;
@@ -40,13 +50,13 @@ async function verifySessionToken(token: string): Promise<boolean> {
   }
 }
 
-// Headers de sécurité stricts (A+ rating)
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
   "X-XSS-Protection": "1; mode=block",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  "Permissions-Policy":
+    "camera=(), microphone=(), geolocation=(), interest-cohort=()",
   "X-DNS-Prefetch-Control": "on",
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
   "Content-Security-Policy":
@@ -63,7 +73,6 @@ function applySecurityHeaders(response: NextResponse): NextResponse {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Protéger toutes les routes /admin sauf /admin/login
   if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     if (!token || !(await verifySessionToken(token))) {
@@ -73,8 +82,10 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Protéger les routes API admin
-  if (pathname.startsWith("/api/admin") && !pathname.startsWith("/api/admin/auth")) {
+  if (
+    pathname.startsWith("/api/admin") &&
+    !pathname.startsWith("/api/admin/auth")
+  ) {
     const token = request.cookies.get(SESSION_COOKIE)?.value;
     if (!token || !(await verifySessionToken(token))) {
       return applySecurityHeaders(
@@ -87,7 +98,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico).*)",
-  ],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };

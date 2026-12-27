@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "fetch:certs": "node scripts/fetch-coursera-certs.mjs",
-    "sync:coursera": "node scripts/sync-coursera.mjs"
+    "sync:coursera": "node scripts/sync-coursera.mjs",
+    "sync:github": "node scripts/sync-github.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

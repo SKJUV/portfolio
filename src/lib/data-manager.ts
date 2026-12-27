@@ -49,6 +49,12 @@ export async function updatePortfolioData(
 
   try {
     await fs.writeFile(DATA_FILE_PATH, JSON.stringify(updated, null, 2), "utf-8");
+    const contentDir = path.join(process.cwd(), "src/content");
+    await Promise.all([
+      fs.writeFile(path.join(contentDir, "projects.json"), JSON.stringify(updated.projects, null, 2), "utf-8"),
+      fs.writeFile(path.join(contentDir, "certifications.json"), JSON.stringify(updated.certifications, null, 2), "utf-8"),
+      fs.writeFile(path.join(contentDir, "settings.json"), JSON.stringify(updated.settings, null, 2), "utf-8"),
+    ]);
   } catch (err) {
     console.error("[data-manager] Could not write to disk (likely read-only serverless):", err);
   }

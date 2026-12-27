@@ -58,7 +58,14 @@ function buildPortfolioContext(): string {
   const projectsList = projects
     .map(
       (p) =>
-        `- ${p.title}: ${p.subtitle}. ${p.description}. Stack: ${p.stack.join(", ")}. Sécurité: ${p.securityPoints.join(", ")}. GitHub: ${p.githubUrl || "N/A"}`
+        `- ${p.title} (${p.year || "2026"}, ${p.role || "Architecte"}): ${p.subtitle}. ${p.description}. Stack: ${p.stack.join(", ")}. Sécurité: ${p.securityPoints.join(", ")}. GitHub: ${p.githubUrl || "N/A"} Live: ${p.liveUrl || "N/A"}`
+    )
+    .join("\n");
+
+  const experiencesList = (about.experiences || [])
+    .map(
+      (e) =>
+        `- ${e.organization} (${e.role}, ${e.period}): ${e.summary}`
     )
     .join("\n");
 
@@ -76,7 +83,7 @@ function buildPortfolioContext(): string {
 
   return `
 Tu es l'assistant IA du portfolio professionnel de SINENG KENGNI Juvenal (pseudo: SKJUV).
-Tu réponds UNIQUEMENT aux questions sur Juvenal, ses projets, ses compétences techniques en cybersécurité et full-stack, et son parcours.
+Tu réponds UNIQUEMENT aux questions sur Juvenal, ses projets, ses expériences, ses compétences techniques (Rust, TypeScript, Next.js, Python/Django, Cybersécurité, IA MCP) et son parcours.
 Pour toute question hors-sujet, refuse poliment en indiquant ta spécialisation.
 
 Style : Naturel, précis, courtois, professionnel.
@@ -86,8 +93,12 @@ Langue : Réponds dans la langue posée (français ou anglais).
 Nom : ${settings.heroTitle}
 Titre : ${settings.heroSubtitle}
 Description : ${settings.heroDescription}
-Contact : Email: ${settings.contactEmail} | GitHub: ${settings.contactGithub} | LinkedIn: ${settings.contactLinkedin}
-Formation : Université de Yaoundé 1, GDSC, GDG Yaoundé, Django Cameroon.
+Bio : ${about.bio.fr}
+Contact : Email: ${settings.contactEmail} | GitHub: ${settings.contactGithub} | LinkedIn: ${settings.contactLinkedin} | Credly: ${settings.credlyUrl || "N/A"}
+Communautés : ${(about.communities || []).join(", ")}
+
+=== EXPÉRIENCES & RÔLES ===
+${experiencesList}
 
 === PROJETS RÉALISÉS (${projects.length}) ===
 ${projectsList}

@@ -8,13 +8,29 @@ export default function LanguageToggle() {
   return (
     <button
       onClick={() => setLocale(locale === "fr" ? "en" : "fr")}
-      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600 bg-white dark:bg-zinc-950 text-[11px] font-mono transition-colors"
+      className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-[6px] border border-[var(--kx-line)] bg-[var(--kx-surface)] text-xs font-mono hover:border-[var(--kx-oxide)] transition-colors"
       title={locale === "fr" ? t("lang.switchEn") : t("lang.switchFr")}
       aria-label="Toggle language"
     >
-      <span className={locale === "fr" ? "text-zinc-950 dark:text-white font-semibold" : "text-zinc-400 dark:text-zinc-500"}>FR</span>
-      <span className="text-zinc-300 dark:text-zinc-700">/</span>
-      <span className={locale === "en" ? "text-zinc-950 dark:text-white font-semibold" : "text-zinc-400 dark:text-zinc-500"}>EN</span>
+      <span
+        className={
+          locale === "fr"
+            ? "text-[var(--kx-oxide)] font-bold"
+            : "text-[var(--kx-ink-2)]"
+        }
+      >
+        FR
+      </span>
+      <span className="opacity-30">/</span>
+      <span
+        className={
+          locale === "en"
+            ? "text-[var(--kx-oxide)] font-bold"
+            : "text-[var(--kx-ink-2)]"
+        }
+      >
+        EN
+      </span>
     </button>
   );
 }

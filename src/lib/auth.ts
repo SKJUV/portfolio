@@ -1,15 +1,19 @@
 import { cookies } from "next/headers";
 import crypto from "crypto";
 
-// Secret pour signer les sessions — utiliser ADMIN_SECRET dans .env.local
-const SECRET = process.env.ADMIN_SECRET || "change-me-in-production-please";
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+const IS_PROD = process.env.NODE_ENV === "production";
+const SECRET = process.env.ADMIN_SECRET || (IS_PROD ? "" : "dev-local-secret-only");
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || (IS_PROD ? "" : "admin123");
 const SESSION_COOKIE = "admin_session";
-const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 heures
+const SESSION_DURATION = 24 * 60 * 60 * 1000;
 
-/**
- * Créer un token de session signé avec HMAC
- */
+function getSigningSecret(): string {
+  if (!SECRET) {
+    throw new Error("ADMIN_SECRET must be configured in production.");
+  }
+  return SECRET;
+}
+
 function createSessionToken(): string {
   const payload = JSON.stringify({
     role: "admin",
@@ -17,18 +21,15 @@ function createSessionToken(): string {
     nonce: crypto.randomBytes(16).toString("hex"),
   });
   const signature = crypto
-    .createHmac("sha256", SECRET)
+    .createHmac("sha256", getSigningSecret())
     .update(payload)
     .digest("hex");
-  const token = Buffer.from(payload).toString("base64") + "." + signature;
-  return token;
+  return Buffer.from(payload).toString("base64") + "." + signature;
 }
 
-/**
- * Vérifier un token de session
- */
 function verifySessionToken(token: string): boolean {
   try {
+    if (!SECRET) return false;
     const [payloadB64, signature] = token.split(".");
     if (!payloadB64 || !signature) return false;
 
@@ -38,13 +39,13 @@ function verifySessionToken(token: string): boolean {
       .update(payload)
       .digest("hex");
 
-    // Comparaison en temps constant
-    if (!crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSig))) {
-      return false;
-    }
+    const sigBuf = Buffer.from(signature, "utf-8");
+    const expBuf = Buffer.from(expectedSig, "utf-8");
+    if (sigBuf.length !== expBuf.length) return false;
+    if (!crypto.timingSafeEqual(sigBuf, expBuf)) return false;
 
     const data = JSON.parse(payload);
-    if (data.exp < Date.now()) return false;
+    if (typeof data.exp !== "number" || data.exp < Date.now()) return false;
     if (data.role !== "admin") return false;
 
     return true;
@@ -53,17 +54,19 @@ function verifySessionToken(token: string): boolean {
   }
 }
 
-/**
- * Connecter l'admin — vérifier le mot de passe et créer une session
- */
 export async function login(password: string): Promise<boolean> {
-  if (password !== ADMIN_PASSWORD) return false;
+  if (!ADMIN_PASSWORD || !SECRET) return false;
+
+  const passBuf = Buffer.from(password, "utf-8");
+  const expectedBuf = Buffer.from(ADMIN_PASSWORD, "utf-8");
+  if (passBuf.length !== expectedBuf.length) return false;
+  if (!crypto.timingSafeEqual(passBuf, expectedBuf)) return false;
 
   const token = createSessionToken();
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: IS_PROD,
     sameSite: "strict",
     maxAge: SESSION_DURATION / 1000,
     path: "/",
@@ -72,17 +75,11 @@ export async function login(password: string): Promise<boolean> {
   return true;
 }
 
-/**
- * Déconnecter l'admin
- */
 export async function logout(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.delete(SESSION_COOKIE);
 }
 
-/**
- * Vérifier si l'utilisateur est authentifié
- */
 export async function isAuthenticated(): Promise<boolean> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
@@ -90,9 +87,6 @@ export async function isAuthenticated(): Promise<boolean> {
   return verifySessionToken(token);
 }
 
-/**
- * Vérifier un token brut (pour le middleware)
- */
 export function verifyToken(token: string): boolean {
   return verifySessionToken(token);
 }

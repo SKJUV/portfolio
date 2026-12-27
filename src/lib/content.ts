@@ -6,6 +6,12 @@ import certificationsData from "@/content/certifications.json";
 import aboutData from "@/content/about.json";
 import credlyData from "@/content/credly.json";
 
+export type ProjectCategory =
+  | "systems"
+  | "production"
+  | "ai-tools"
+  | "mobile-desktop";
+
 export interface Project {
   id: string;
   title: string;
@@ -14,22 +20,33 @@ export interface Project {
   subtitle_en?: string;
   description: string;
   description_en?: string;
+  architecture?: string;
+  architecture_en?: string;
+  role?: string;
+  role_en?: string;
+  year?: string;
+  category?: ProjectCategory;
   badge: string;
   badge_en?: string;
-  badgeType: "security" | "featured" | "arch" | "fullstack" | string;
+  badgeType: string;
   layout?: "featured" | "grid" | "compact";
   stack: string[];
   securityPoints: string[];
   securityPoints_en?: string[];
   githubUrl?: string;
   liveUrl?: string;
+  releaseTag?: string;
+  installCmd?: string;
   featured?: boolean;
 }
 
 export interface SkillCategory {
   icon: string;
+  accent?: "coral" | "cobalt" | "teal" | "saffron";
   title: string;
   title_en?: string;
+  tagline?: string;
+  tagline_en?: string;
   items: string[];
 }
 
@@ -60,29 +77,27 @@ export interface Certification {
   remoteImageUrl?: string;
 }
 
-export interface ProfileCategory {
-  icon: string;
-  title: string;
-  title_en?: string;
-  points: string[];
-  points_en?: string[];
-}
-
-export interface VisionItem {
-  id: string;
-  title: string;
-  title_en?: string;
-  icon: string;
-  points: string[];
-  points_en?: string[];
-}
-
 export interface AboutPillar {
+  index?: string;
   icon: string;
+  accent?: "aqua" | "coral" | "saffron";
   title: string;
   title_en?: string;
   summary: string;
   summary_en?: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  organization: string;
+  role: string;
+  role_en?: string;
+  period: string;
+  type: "production" | "community" | "open-source";
+  summary: string;
+  summary_en?: string;
+  url?: string;
+  tags?: string[];
 }
 
 export interface AboutHighlight {
@@ -92,15 +107,18 @@ export interface AboutHighlight {
 }
 
 export interface AboutData {
+  manifesto?: {
+    fr: string;
+    en: string;
+  };
   bio: {
     fr: string;
     en: string;
   };
   pillars?: AboutPillar[];
+  experiences?: ExperienceItem[];
+  communities?: string[];
   highlights?: AboutHighlight[];
-  profileCategories?: ProfileCategory[];
-  terminalLines?: any[];
-  vision?: VisionItem[];
 }
 
 export interface CredlyBadge {
@@ -126,13 +144,11 @@ export interface Settings {
   heroDescription?: string;
   heroDescription_en?: string;
   availableForHire?: boolean;
+  githubReposCount?: number;
   contactEmail: string;
   contactGithub?: string;
   contactLinkedin?: string;
   credlyUrl?: string;
-  githubUrl?: string;
-  linkedinUrl?: string;
-  twitterUrl?: string;
   footerText?: string;
   footerText_en?: string;
 }

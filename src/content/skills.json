@@ -1,57 +1,74 @@
 [
   {
     "icon": "ShieldCheck",
-    "title": "Cybersécurité & Audits",
-    "title_en": "Cybersecurity & Auditing",
+    "accent": "coral",
+    "title": "Cybersécurité & Hardening",
+    "title_en": "Cybersecurity & Hardening",
+    "tagline": "Défense en profondeur, audits offensifs & conformité",
+    "tagline_en": "Defense in depth, offensive audits & compliance",
     "items": [
       "OWASP Top 10",
-      "Hack The Box (CTF)",
-      "Pentesting Web",
-      "Cryptographie & Chiffrement",
-      "JWT & RBAC",
-      "Google Cloud Security",
-      "Docker Hardening"
+      "Penetration Testing & Threat Hunting (IBM)",
+      "Google Cloud Cybersecurity",
+      "Applied Cryptography (C++ / HMAC)",
+      "JWT Rotation & RBAC / RLS",
+      "CSP / HSTS / CORS Hardening",
+      "Docker Non-Root & Linux PTY",
+      "Hack The Box & CTF"
+    ]
+  },
+  {
+    "icon": "Cpu",
+    "accent": "cobalt",
+    "title": "Systèmes, Rust & DevTools",
+    "title_en": "Systems, Rust & DevTools",
+    "tagline": "Bas niveau, haute concurrence & automatisation CLI",
+    "tagline_en": "Low-level concurrency & developer automation",
+    "items": [
+      "Rust (Tokio, Zeroize, PTY)",
+      "crates.io & NPM Packaging",
+      "AST Static Code Analysis",
+      "Linux Systemd & POSIX Shell",
+      "C# / .NET 9 & Avalonia MVVM",
+      "Java & JDBC Architecture",
+      "Docker Compose & CI/CD",
+      "OpenAPI 3.0 / Swagger"
     ]
   },
   {
     "icon": "Server",
-    "title": "Backend & Architecture",
-    "title_en": "Backend & Architecture",
+    "accent": "teal",
+    "title": "Backend, Data & FinTech",
+    "title_en": "Backend, Data & FinTech",
+    "tagline": "APIs transactionnelles, modélisation & intégrations locales",
+    "tagline_en": "Transactional APIs, relational modeling & local rails",
     "items": [
-      "Python / Django",
-      "Node.js",
-      "PostgreSQL",
-      "Supabase",
-      "Firebase",
-      "C# / .NET",
-      "APIs RESTful"
+      "Python & Django 5.2 LTS",
+      "Node.js / Express / NestJS",
+      "PostgreSQL 17 & Prisma ORM",
+      "Redis & Huey Background Workers",
+      "Supabase (Postgres + RLS) & Appwrite",
+      "MTN MoMo & Orange Money (pawaPay)",
+      "MySQL Workbench (EER)",
+      "Webhooks & Idempotency"
     ]
   },
   {
-    "icon": "Layout",
-    "title": "Frontend & Interfaces",
-    "title_en": "Frontend & Interfaces",
+    "icon": "Sparkles",
+    "accent": "saffron",
+    "title": "Frontend, Mobile & IA Agentique",
+    "title_en": "Frontend, Mobile & Agentic AI",
+    "tagline": "Interfaces expressives & orchestration de modèles locaux",
+    "tagline_en": "Expressive UIs & local LLM tool orchestration",
     "items": [
-      "React",
-      "Next.js 15",
-      "TypeScript",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "State Management",
-      "Responsive UI/UX"
-    ]
-  },
-  {
-    "icon": "Boxes",
-    "title": "DevOps & Cloud",
-    "title_en": "DevOps & Cloud",
-    "items": [
-      "Docker & Compose",
-      "CI/CD Pipelines",
-      "Google Cloud Platform",
-      "Vercel Edge",
-      "Sentry Monitoring",
-      "Linux Admin (POSIX)"
+      "Next.js 15 App Router & TypeScript",
+      "React 18/19 & Tailwind CSS",
+      "React Native (Biometrics & Sensors)",
+      "Model Context Protocol (MCP)",
+      "Google Gemini API & Local LLMs",
+      "HTMX Server-Rendered UI",
+      "Framer Motion, GSAP & Canvas 2D",
+      "Design Systems & Variable Fonts"
     ]
   }
 ]

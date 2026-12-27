@@ -1,34 +1,101 @@
 {
+  "manifesto": {
+    "fr": "La sécurité n'est pas une couche ajoutée après coup — c'est l'architecture.",
+    "en": "Security isn't an afterthought — it's the architecture."
+  },
   "bio": {
-    "fr": "Étudiant en Informatique à l'Université de Yaoundé 1 et développeur axé sur la cybersécurité. Je conçois des systèmes résilients, performants et sécurisés par défaut, alliant rigueur d'ingénierie logicielle et culture Zero-Trust.",
-    "en": "Computer Science student at University of Yaounde 1 and security-focused software engineer. I build resilient, high-performance systems secured by design, combining engineering rigor and a Zero-Trust mindset."
+    "fr": "Étudiant en Informatique (ICT4D) à l'Université de Yaoundé 1 et Architecte Logiciel orienté sécurité. De la programmation système en Rust aux plateformes FinTech Mobile Money, en passant par Django et les agents IA locaux (MCP), je construis des logiciels rapides, audités et prêts pour la production terrain.",
+    "en": "Computer Science (ICT4D) student at the University of Yaoundé 1 and security-focused Software Architect. From Rust systems programming to Mobile Money FinTech, Django platforms, and local MCP AI agents, I ship fast, audited software engineered for real-world production."
   },
   "pillars": [
     {
+      "index": "01",
       "icon": "ShieldCheck",
-      "title": "Cybersécurité & Défense",
-      "title_en": "Cybersecurity & Defense",
-      "summary": "Audits OWASP Top 10, tests d'intrusion, cryptographie appliquée et pratique CTF.",
-      "summary_en": "OWASP Top 10 audits, penetration testing, applied cryptography, and CTF challenges."
+      "accent": "aqua",
+      "title": "Sécurité par conception",
+      "title_en": "Security by Design",
+      "summary": "Modélisation des menaces, audits OWASP Top 10, signatures HMAC, isolation RLS/RBAC et zéro fuite mémoire en Rust.",
+      "summary_en": "Threat modeling, OWASP Top 10 audits, HMAC signatures, strict RLS/RBAC isolation, and zero-leak Rust memory safety."
     },
     {
+      "index": "02",
       "icon": "Code2",
-      "title": "Ingénierie Full-Stack",
-      "title_en": "Full-Stack Engineering",
-      "summary": "Next.js 15, TypeScript strict, architectures API résilientes et interfaces modernes.",
-      "summary_en": "Next.js 15, strict TypeScript, resilient API architectures, and modern user experiences."
+      "accent": "coral",
+      "title": "Ingénierie Multi-Stack",
+      "title_en": "Multi-Stack Engineering",
+      "summary": "Du bas niveau (Rust, Linux PTY, C++) aux interfaces modernes (Next.js 15, TypeScript, React Native) et backends Django / Node.js.",
+      "summary_en": "From low-level systems (Rust, Linux PTY, C++) to modern interfaces (Next.js 15, TypeScript, React Native) and Django / Node.js backends."
     },
     {
-      "icon": "Terminal",
-      "title": "Systèmes & Cloud",
-      "title_en": "Systems & Cloud",
-      "summary": "Environnements Linux, conteneurs Docker, modélisation SQL et architectures cloud.",
-      "summary_en": "Linux environments, Docker containers, SQL data modeling, and cloud architecture."
+      "index": "03",
+      "icon": "Server",
+      "accent": "saffron",
+      "title": "Production & Impact Terrain",
+      "title_en": "Production & Field Impact",
+      "summary": "Plateformes déployées au Cameroun (Papyrus, Modulis Profils, PawaSupply Score) pensées pour les réseaux 3G/4G et la fiabilité.",
+      "summary_en": "Production platforms deployed in Cameroon (Papyrus, Modulis Profils, PawaSupply Score) engineered for 3G/4G constraints and reliability."
     }
   ],
+  "experiences": [
+    {
+      "id": "papyrus",
+      "organization": "Papyrus (papyrus.tech)",
+      "role": "Développeur Backend & Sécurité API",
+      "role_en": "Backend Developer & API Security",
+      "period": "2026",
+      "type": "production",
+      "summary": "Conception des APIs REST (Node.js, Express, Prisma, PostgreSQL 17), intégration Neon Auth/Clerk, sécurisation transactionnelle des commandes et audit OWASP Top 10.",
+      "summary_en": "Built REST APIs (Node.js, Express, Prisma, PostgreSQL 17), Neon Auth/Clerk integration, atomic checkout workflows, and OWASP Top 10 hardening.",
+      "url": "https://papyrus.tech",
+      "tags": ["Node.js", "PostgreSQL 17", "Prisma", "OWASP"]
+    },
+    {
+      "id": "modulis",
+      "organization": "Modulis Tech (Modulis Profils & Connect)",
+      "role": "Contributeur UI/UX, Thèmes & Plateforme",
+      "role_en": "UI/UX, Themes & Platform Contributor",
+      "period": "2026",
+      "type": "production",
+      "summary": "Contribution sur la plateforme Django 5.2 de profils pros & cartes NFC : implémentation complète du mode clair/sombre/auto, animations typographiques Archivo et interactions d'accueil.",
+      "summary_en": "Contributed to the Django 5.2 NFC & pro-profile platform: full light/dark/auto theming system, Archivo variable typography animations, and landing interactions.",
+      "url": "https://github.com/SKJUV/hubnfc",
+      "tags": ["Django 5.2", "Design System", "NFC", "CSS Architecture"]
+    },
+    {
+      "id": "kernelforge",
+      "organization": "Kernel Forge",
+      "role": "Software Engineer & Solutions Architect",
+      "role_en": "Software Engineer & Solutions Architect",
+      "period": "2025 — 2026",
+      "type": "open-source",
+      "summary": "Contribution à l'architecture backend, outillage développeur (api-quick) et écosystème technique orienté data et systèmes distribués.",
+      "summary_en": "Backend architecture, developer tooling (api-quick), and distributed systems engineering.",
+      "tags": ["Solutions Architecture", "TypeScript", "Python"]
+    },
+    {
+      "id": "aws-club",
+      "organization": "AWS Cloud Club & AWS SBG",
+      "role": "Core Team Member (Badges Credly Vérifiés)",
+      "role_en": "Core Team Member (Verified Credly Badges)",
+      "period": "2026",
+      "type": "community",
+      "summary": "Organisation d'ateliers cloud & sécurité, mentorat étudiant et animation des communautés techniques au Cameroun (GDG Yaoundé, Django Cameroon, ICT4D).",
+      "summary_en": "Cloud & security workshops, student mentoring, and technical community leadership in Cameroon (GDG Yaoundé, Django Cameroon, ICT4D).",
+      "url": "https://www.credly.com/users/juvenal-sineng",
+      "tags": ["AWS Cloud", "Community Leadership", "ICT4D"]
+    }
+  ],
+  "communities": [
+    "AWS Cloud Club Core Team",
+    "AWS SBG Core Team",
+    "GDG Yaoundé",
+    "Django Cameroon",
+    "Kernel Forge",
+    "ICT4D — Université de Yaoundé 1"
+  ],
   "highlights": [
-    { "label": "Université", "label_en": "University", "value": "Yaoundé 1" },
+    { "label": "Université", "label_en": "University", "value": "Yaoundé 1 (ICT4D)" },
     { "label": "Posture", "label_en": "Posture", "value": "Zero Trust" },
-    { "label": "Localisation", "label_en": "Location", "value": "Yaoundé, CM" }
+    { "label": "Localisation", "label_en": "Location", "value": "Yaoundé, CM · Remote" }
   ]
 }

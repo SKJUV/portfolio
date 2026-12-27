@@ -3,209 +3,421 @@
     "id": "skipper-360",
     "title": "Skipper 360",
     "title_en": "Skipper 360",
-    "subtitle": "Daemon de sécurité Linux en Rust & injection sécurisée PTY",
-    "subtitle_en": "Linux Security Daemon in Rust & PTY Injection",
-    "description": "Gardien d'arrière-plan intelligent et sécurisé écrit en Rust pour l'interception et l'injection automatique d'identifiants dans les pseudo-terminaux (PTY) Linux. Publié sur crates.io avec pipeline CI/CD automatisé.",
-    "description_en": "Smart and secure background daemon written in Rust for intercepting and automatically injecting credentials into Linux pseudo-terminals (PTYs). Published on crates.io with automated CI/CD pipeline.",
-    "badge": "Projet Phare · Rust & Sécurité Système",
-    "badge_en": "Flagship · Rust & Systems Security",
+    "subtitle": "Superviseur de processus, multiplexeur PTY & daemon sécurité en Rust",
+    "subtitle_en": "Process Supervisor, PTY Multiplexer & Security Daemon in Rust",
+    "description": "Gardien d'arrière-plan haute performance écrit en Rust (Tokio async) avec politique de grant explicite, helper skipper-askpass, détection SSH, diagnostic doctor et effacement mémoire Zeroize.",
+    "description_en": "High-performance background daemon written in Rust (async Tokio) with explicit grant policies, skipper-askpass helper, SSH awareness, doctor diagnostics, and Zeroize memory wiping.",
+    "architecture": "Daemon systemd multi-thread en Rust s'appuyant sur Tokio pour le multiplexage PTY non-bloquant, l'isolation des descripteurs de fichiers et la crate Zeroize pour purger les secrets de la RAM dès la fin d'utilisation.",
+    "architecture_en": "Multi-threaded Rust systemd daemon powered by Tokio for non-blocking PTY multiplexing, file descriptor isolation, and Zeroize to wipe secrets from RAM immediately after injection.",
+    "role": "Auteur Principal & Mainteneur",
+    "role_en": "Lead Author & Maintainer",
+    "year": "2026",
+    "category": "systems",
+    "badge": "Projet Phare · Rust & Sécurité",
+    "badge_en": "Flagship · Rust & Security",
     "badgeType": "featured",
     "layout": "featured",
     "featured": true,
-    "stack": [
-      "Rust 1.75+",
-      "Linux PTY",
-      "System Daemon",
-      "crates.io",
-      "Memory Safety"
-    ],
+    "stack": ["Rust", "Async Tokio", "Linux PTY", "Askpass", "Zeroize", "AUR / CI"],
+    "releaseTag": "v0.3.0",
+    "installCmd": "gh release download v0.3.0 -R SKJUV/skipper-360",
     "securityPoints": [
-      "Gestion mémoire sécurisée sans fuite (Rust Zero-Cost abstractions)",
-      "Protection contre l'exposition d'identifiants en clair dans les logs shell",
-      "Isolation des descripteurs de fichiers et contrôle des accès PTY"
+      "Effacement mémoire immédiat des secrets via Zeroize (anti-dump RAM)",
+      "Zéro exposition d'identifiants en clair dans l'historique shell ou logs",
+      "Isolation stricte des descripteurs de fichiers et permissions PTY"
     ],
     "securityPoints_en": [
-      "Memory-safe execution without leaks (Rust Zero-Cost abstractions)",
-      "Protection against plaintext credential exposure in shell logs",
-      "File descriptor isolation and PTY access control"
+      "Immediate memory wiping of secrets via Zeroize (anti-RAM dump)",
+      "Zero plaintext credential exposure in shell history or system logs",
+      "Strict file descriptor isolation and PTY permission gating"
     ],
     "githubUrl": "https://github.com/SKJUV/skipper-360",
-    "liveUrl": "https://crates.io/crates/skipper-360"
+    "liveUrl": "https://github.com/SKJUV/skipper-360/releases/tag/v0.3.0"
   },
   {
     "id": "papyrus-backend",
     "title": "Plateforme Papyrus",
     "title_en": "Papyrus Platform",
-    "subtitle": "Développeur Backend de la plateforme Papyrus (papyrus.tech)",
-    "subtitle_en": "Backend Developer of the Papyrus platform (papyrus.tech)",
-    "description": "Développeur backend de la plateforme Papyrus (papyrus.tech), marketplace scolaire et bourse aux livres du Cameroun. Conception et maintenance des APIs REST, sécurisation des flux de commandes et paniers scolaires, synchronisation du catalogue et pipeline transactionnel.",
-    "description_en": "Backend developer of the Papyrus platform (papyrus.tech), Cameroon's school supplies and textbook exchange marketplace. Designing and maintaining REST APIs, securing cart and order checkout transactions, catalog synchronization, and secure data flows.",
-    "badge": "Développeur Backend · Production",
-    "badge_en": "Backend Developer · Production",
+    "subtitle": "Backend API v1.2 de la marketplace scolaire & bourse aux livres (papyrus.tech)",
+    "subtitle_en": "Backend API v1.2 for Cameroon's textbook marketplace (papyrus.tech)",
+    "description": "Conception et maintenance du backend en production de papyrus.tech : catalogue scolaire, workflows transactionnels atomiques de commandes, gestion de stocks temps réel, support SAV et micro-service IA d'analyse de livres.",
+    "description_en": "Production backend engineering for papyrus.tech: school catalog, atomic checkout & inventory transactions, SAV call-center workflows, and AI book-analysis integration.",
+    "architecture": "API REST Node.js / Express structurée avec Prisma ORM sur PostgreSQL 17 (Neon), authentification managée Clerk/Neon Auth, documentation OpenAPI 3.0 et logs structurés Winston.",
+    "architecture_en": "Structured Node.js / Express REST API backed by Prisma ORM on PostgreSQL 17 (Neon), Neon Auth/Clerk authentication, OpenAPI 3.0 specs, and Winston observability.",
+    "role": "Développeur Backend",
+    "role_en": "Backend Developer",
+    "year": "2026",
+    "category": "production",
+    "badge": "Production · E-Commerce",
+    "badge_en": "Production · E-Commerce",
     "badgeType": "backend",
     "layout": "grid",
-    "stack": [
-      "Node.js",
-      "TypeScript",
-      "APIs RESTful",
-      "PostgreSQL",
-      "Gestion Commandes",
-      "JWT & Auth",
-      "Sécurité Applicative"
-    ],
+    "stack": ["Node.js", "Express", "Prisma", "PostgreSQL 17", "Clerk Auth", "OpenAPI 3.0"],
     "securityPoints": [
-      "Validation stricte des flux de commandes et intégrité transactionnelle des paniers",
-      "Contrôles d'accès RBAC, prévention des injections SQL et Rate-Limiting",
-      "Chiffrement des données sensibles et conformité des flux de paiement"
+      "Audit OWASP Top 10 complet : Helmet, Rate Limiting et protection HPP",
+      "Transactions atomiques garantissant l'intégrité des stocks et paniers",
+      "Contrôles RBAC multi-rôles et validation stricte des entrées"
     ],
     "securityPoints_en": [
-      "Strict checkout transaction controls and cart integrity verification",
-      "RBAC access controls, SQL injection prevention, and Rate-Limiting",
-      "Sensitive data encryption and secure payment flow compliance"
+      "Full OWASP Top 10 hardening: Helmet, Rate Limiting, and HPP protection",
+      "Atomic DB transactions guaranteeing inventory and checkout integrity",
+      "Multi-role RBAC controls and strict payload validation"
     ],
     "liveUrl": "https://papyrus.tech"
+  },
+  {
+    "id": "modulis-profils",
+    "title": "Modulis Profils & Connect",
+    "title_en": "Modulis Profils & Connect",
+    "subtitle": "Plateforme SaaS Django 5.2 de profils pros SEO & cartes NFC au Cameroun",
+    "subtitle_en": "Django 5.2 SaaS platform for SEO pro profiles & NFC cards in Cameroon",
+    "description": "Plateforme permettant aux artisans, commerçants et freelances d'obtenir en 2 minutes une page pro indexée sur Google, liée à une carte NFC permanente et un QR code. Contributions clés sur le système de thème clair/sombre/auto, la typographie variable Archivo et l'UX d'accueil.",
+    "description_en": "Platform enabling artisans and freelancers to launch a Google-indexed profile page in 2 minutes paired with a permanent NFC card and QR code. Key contributions on light/dark/auto theming, Archivo variable typography, and landing UX.",
+    "architecture": "Rendu serveur pur Django 5.2 LTS + PostgreSQL 17 + Redis + Huey (tâches de fond), HTMX pour les interactions sans framework JS lourd, CSP stricte sans style ni script inline, et export vCard UTF-8 universel.",
+    "architecture_en": "Server-rendered Django 5.2 LTS + PostgreSQL 17 + Redis + Huey background workers, HTMX partial updates, strict zero-inline CSP, and universal UTF-8 vCard export.",
+    "role": "Contributeur Plateforme & UI/UX",
+    "role_en": "Platform & UI/UX Contributor",
+    "year": "2026",
+    "category": "production",
+    "badge": "Production · Django & NFC",
+    "badge_en": "Production · Django & NFC",
+    "badgeType": "fullstack",
+    "layout": "grid",
+    "stack": ["Django 5.2", "PostgreSQL 17", "Redis & Huey", "HTMX", "NFC / vCard", "CSP Strict"],
+    "securityPoints": [
+      "Codes OTP WhatsApp & SMS hachés en HMAC avec protection anti-force-brute",
+      "CSP stricte (zéro inline script/style) et échappement JSON-LD",
+      "Isolation par utilisateur sur /espace/ (protection anti-IDOR)"
+    ],
+    "securityPoints_en": [
+      "HMAC-hashed WhatsApp & SMS OTP codes with brute-force lockout",
+      "Strict Content Security Policy (zero inline script/style) & escaped JSON-LD",
+      "Strict request.user tenant isolation across /espace/ (anti-IDOR)"
+    ],
+    "githubUrl": "https://github.com/SKJUV/hubnfc"
+  },
+  {
+    "id": "pawasupply-score",
+    "title": "PawaSupply Score",
+    "title_en": "PawaSupply Score",
+    "subtitle": "Plateforme FinTech de scoring crédit Mobile Money (MTN MoMo & Orange Money)",
+    "subtitle_en": "FinTech Mobile Money credit scoring platform (MTN MoMo & Orange Money)",
+    "description": "Solution web et mobile conçue pour PROMOTE 2026 : analyse en temps réel des flux financiers des boutiquiers via les APIs pawaPay (MTN MoMo & Orange Money) pour calculer un score de solvabilité et des plafonds de crédit.",
+    "description_en": "Web & mobile FinTech solution built for PROMOTE 2026: processes merchant Mobile Money cashflows via pawaPay (MTN MoMo & Orange Money) in real time to compute creditworthiness ratings and credit limits.",
+    "architecture": "Console web Next.js + client mobile React Native connectés à un backend API Node.js sécurisé et conteneurisé Docker traitant les webhooks et agrégations de transactions financières.",
+    "architecture_en": "Next.js web console + React Native mobile client backed by a Dockerized Node.js API processing financial transaction webhooks and risk scoring pipelines.",
+    "role": "Architecte Full-Stack",
+    "role_en": "Full-Stack Architect",
+    "year": "2026",
+    "category": "production",
+    "badge": "FinTech · Mobile Money",
+    "badge_en": "FinTech · Mobile Money",
+    "badgeType": "fintech",
+    "layout": "grid",
+    "stack": ["Next.js", "React Native", "Node.js", "pawaPay API", "Docker", "Scoring Engine"],
+    "securityPoints": [
+      "Vérification cryptographique des webhooks de paiement Mobile Money",
+      "Traitement idempotent des transactions financières et audit trail",
+      "Isolation stricte des données marchands et seuils d'autorisation"
+    ],
+    "securityPoints_en": [
+      "Cryptographic signature verification on Mobile Money payment webhooks",
+      "Idempotent financial transaction processing and audit logging",
+      "Strict merchant data isolation and authorization thresholds"
+    ],
+    "githubUrl": "https://github.com/SKJUV/pawasuply-score-frontweb"
   },
   {
     "id": "api-quick",
     "title": "api-quick",
     "title_en": "api-quick",
-    "subtitle": "Moteur HTTP haute performance, TUI & Workbench d'automatisation",
-    "subtitle_en": "High-Performance HTTP Engine, TUI & Automation Workbench",
-    "description": "Outil CLI et TUI polyglotte avec démarrage à froid sous les 10ms. Découverte automatique d'endpoints par analyse statique de code (AST parsing Express, NestJS, FastAPI, Go, etc.) et exécution de workflows E2E.",
-    "description_en": "Polyglot CLI and TUI HTTP engine with sub-10ms cold start. Features automatic static endpoint sniffing via AST parsing (Express, NestJS, FastAPI, Go) and automated E2E workflow runner.",
-    "badge": "Outil Développeur & CLI · NPM",
-    "badge_en": "Developer Tool & CLI · NPM",
+    "subtitle": "Moteur HTTP haute performance, TUI & analyseur statique AST (<10ms)",
+    "subtitle_en": "High-performance HTTP engine, TUI & AST static route sniffer (<10ms)",
+    "description": "Outil CLI et TUI polyglotte publié sur NPM avec démarrage à froid sous les 10ms. Découverte automatique d'endpoints par analyse statique AST (Express, NestJS, FastAPI, Go), génération OpenAPI 3.0 et runner E2E.",
+    "description_en": "Polyglot CLI and TUI HTTP workbench published on NPM with sub-10ms cold start. Automatic static route discovery via AST parsing (Express, NestJS, FastAPI, Go), OpenAPI 3.0 generation, and E2E workflow runner.",
+    "architecture": "Moteur TypeScript / Node.js modulaire combinant parsers AST multi-langages, interface terminal interactive (TUI) et pipeline d'exécution par lots avec gestion d'environnements.",
+    "architecture_en": "Modular TypeScript / Node.js engine combining multi-language AST parsers, interactive Terminal UI, and batch request execution with environment isolation.",
+    "role": "Créateur & Mainteneur",
+    "role_en": "Creator & Maintainer",
+    "year": "2026",
+    "category": "ai-tools",
+    "badge": "Open Source · NPM CLI",
+    "badge_en": "Open Source · NPM CLI",
     "badgeType": "tools",
     "layout": "grid",
-    "stack": [
-      "TypeScript",
-      "Node.js",
-      "AST Parsing",
-      "TUI (Terminal UI)",
-      "OpenAPI 3.0",
-      "NPM Package"
-    ],
+    "stack": ["TypeScript", "Node.js", "AST Parsing", "Hono Web UI", "OpenAPI 3.0", "NPM"],
+    "releaseTag": "v1.2.0",
+    "installCmd": "npx @skjuve/api-quick --help",
     "securityPoints": [
-      "Génération automatique de specs OpenAPI 3.0 et cartographie de surface d'attaque",
-      "Exécution sécurisée de requêtes sans fuite de secrets ou de jetons d'authentification"
+      "Cartographie automatique de surface d'attaque et export OpenAPI 3.0",
+      "Isolation des secrets et jetons Bearer hors des logs de benchmark"
     ],
     "securityPoints_en": [
-      "Automated OpenAPI 3.0 spec generation and attack surface mapping",
-      "Secure request execution preventing secret or auth token leakage"
+      "Automated API attack surface mapping and OpenAPI 3.0 export",
+      "Secret and Bearer token redaction from benchmark logs"
     ],
     "githubUrl": "https://github.com/SKJUV/api-quick",
-    "liveUrl": "https://doc-quick-cli.sineng-juvenal.me"
+    "liveUrl": "https://quick-cli.vercel.app"
+  },
+  {
+    "id": "glyph-animator",
+    "title": "glyph-animator",
+    "title_en": "glyph-animator",
+    "subtitle": "Studio & CLI d'animation vidéo 3D en glyphes lumineux (GPU Shaders + Depth AI)",
+    "subtitle_en": "3D luminous glyph video animator CLI & Web Studio (GPU Shaders + Depth AI)",
+    "description": "Transforme n'importe quelle image ou vidéo en animation 3D de glyphes lumineux grâce à des shaders ModernGL, l'estimation de profondeur ONNX, un auto-directeur IA et un studio web local.",
+    "description_en": "Transforms any image or video into a 3D luminous glyph animation powered by ModernGL GPU shaders, ONNX Depth AI, an AI auto-director, and a local web studio.",
+    "architecture": "Moteur hybride Python (ModernGL GPU + fallback CPU NumPy) pipeliné directement vers FFmpeg avec studio HTTP local et packaging CLI installable.",
+    "architecture_en": "Hybrid Python engine (ModernGL GPU + NumPy CPU fallback) piped directly to FFmpeg with an embedded local web studio and installable CLI entrypoints.",
+    "role": "Créateur",
+    "role_en": "Creator",
+    "year": "2026",
+    "category": "ai-tools",
+    "badge": "CLI & GPU · Creative Coding",
+    "badge_en": "CLI & GPU · Creative Coding",
+    "badgeType": "ai",
+    "layout": "grid",
+    "stack": ["Python", "ModernGL", "ONNX Runtime", "FFmpeg", "Pillow", "Web Studio"],
+    "releaseTag": "v1.0.0",
+    "installCmd": "pip install git+https://github.com/SKJUV/glyph-animator.git",
+    "securityPoints": [
+      "Rendu 100 % local sans envoi de médias vers des serveurs externes",
+      "Validation stricte des formats médias et nettoyage automatique des fichiers temporaires"
+    ],
+    "securityPoints_en": [
+      "100% local rendering with zero media uploads to external servers",
+      "Strict media format validation and automatic temporary file cleanup"
+    ],
+    "githubUrl": "https://github.com/SKJUV/glyph-animator",
+    "liveUrl": "https://github.com/SKJUV/glyph-animator/releases/tag/v1.0.0"
+  },
+  {
+    "id": "proc-local",
+    "title": "proc-local",
+    "title_en": "proc-local",
+    "subtitle": "Orchestrateur multi-agent déterministe pour LM Studio (modèles ≤ 5B, faible VRAM)",
+    "subtitle_en": "Deterministic multi-agent orchestrator for LM Studio (<= 5B models, low VRAM)",
+    "description": "Micro-pipeline séquentiel Planificateur → Spécialiste → Synthétiseur optimisé pour GPU 4 Go VRAM avec streaming SSE temps réel, reprise automatique de troncature et conteneur Docker.",
+    "description_en": "Sequential Planner → Specialist → Synthesizer micro-pipeline engineered for 4GB VRAM GPUs with real-time SSE streaming, automatic truncation stitching, and Docker deployment.",
+    "architecture": "Backend FastAPI asynchrone + client httpx vers LM Studio + interface web SSE réactive et suite de tests offline CI.",
+    "architecture_en": "Async FastAPI backend + httpx LM Studio client + real-time SSE web UI with offline CI test coverage.",
+    "role": "Créateur",
+    "role_en": "Creator",
+    "year": "2026",
+    "category": "ai-tools",
+    "badge": "Local AI · FastAPI & Docker",
+    "badge_en": "Local AI · FastAPI & Docker",
+    "badgeType": "ai",
+    "layout": "grid",
+    "stack": ["Python", "FastAPI", "LM Studio", "SSE Streaming", "Docker", "Pydantic"],
+    "releaseTag": "v1.0.0",
+    "installCmd": "docker build -t proc-local https://github.com/SKJUV/proc-local.git",
+    "securityPoints": [
+      "Exécution 100 % locale sans dépendance API cloud ni fuite de prompts",
+      "Gestion sûre de la VRAM avec déchargement contrôlé entre modèles"
+    ],
+    "securityPoints_en": [
+      "100% local execution with zero cloud API calls or prompt leakage",
+      "Controlled VRAM handoff and model unloading between stages"
+    ],
+    "githubUrl": "https://github.com/SKJUV/proc-local",
+    "liveUrl": "https://github.com/SKJUV/proc-local/releases/tag/v1.0.0"
+  },
+  {
+    "id": "scrap-pdf",
+    "title": "scrap-pdf",
+    "title_en": "scrap-pdf",
+    "subtitle": "Moteur CLI & Web de recherche, crawling et téléchargement direct de PDF",
+    "subtitle_en": "CLI & Web engine for searching, crawling, and downloading PDF documents",
+    "description": "Outil double interface (CLI `scrap-pdf` + serveur Express) qui interroge le web, explore les pages HTML en parallèle avec Cheerio pour extraire les liens PDF directs et les télécharge via proxy.",
+    "description_en": "Dual-interface tool (terminal CLI `scrap-pdf` + Express web app) that searches the web, crawls HTML pages in parallel with Cheerio to extract direct PDF links, and streams downloads.",
+    "role": "Créateur",
+    "role_en": "Creator",
+    "year": "2026",
+    "category": "systems",
+    "badge": "CLI & Web · Node.js",
+    "badge_en": "CLI & Web · Node.js",
+    "badgeType": "tools",
+    "layout": "grid",
+    "stack": ["Node.js", "Express", "Cheerio", "Axios", "Docker", "CLI"],
+    "releaseTag": "v1.1.0",
+    "installCmd": "npx github:SKJUV/scrap-pdf \"rapport cybersecurity\" --strict",
+    "securityPoints": [
+      "Décodage sécurisé des redirections et filtrage des domaines internes",
+      "Timeouts stricts sur le crawler parallèle et le proxy de téléchargement"
+    ],
+    "securityPoints_en": [
+      "Safe redirect URL decoding and internal domain filtering",
+      "Strict request timeouts across parallel crawling and download streaming"
+    ],
+    "githubUrl": "https://github.com/SKJUV/scrap-pdf",
+    "liveUrl": "https://github.com/SKJUV/scrap-pdf/releases/tag/v1.1.0"
+  },
+  {
+    "id": "egova-cli",
+    "title": "egova-cli",
+    "title_en": "egova-cli",
+    "subtitle": "CLI zero-dependency & base JSON de la réglementation TIC du Cameroun",
+    "subtitle_en": "Zero-dependency CLI & JSON dataset for Cameroon ICT & telecoms regulations",
+    "description": "Moteur de recherche terminal en Python pur indexant 43 textes juridiques officiels et 836 articles de la réglementation des télécommunications et de la cybersécurité au Cameroun.",
+    "description_en": "Pure Python stdlib terminal search engine indexing 43 official legal texts and 836 articles of Cameroon's telecommunications and cybersecurity regulatory framework.",
+    "role": "Créateur & Mainteneur",
+    "role_en": "Creator & Maintainer",
+    "year": "2026",
+    "category": "systems",
+    "badge": "Legal-Tech · Open Data CM",
+    "badge_en": "Legal-Tech · Open Data CM",
+    "badgeType": "tools",
+    "layout": "grid",
+    "stack": ["Python Stdlib", "JSON Index", "CLI", "Cameroon ICT Law", "Open Data"],
+    "releaseTag": "v1.0.0",
+    "installCmd": "pip install git+https://github.com/SKJUV/egova-cli.git && egova --stats",
+    "securityPoints": [
+      "Zéro dépendance externe (stdlib Python uniquement) : surface supply-chain nulle",
+      "Corpus juridique structuré et vérifiable hors ligne"
+    ],
+    "securityPoints_en": [
+      "Zero external dependencies (Python stdlib only): minimal supply-chain surface",
+      "Offline-verifiable structured regulatory corpus"
+    ],
+    "githubUrl": "https://github.com/SKJUV/egova-cli",
+    "liveUrl": "https://github.com/SKJUV/egova-cli/releases/tag/v1.0.0"
   },
   {
     "id": "localmind",
     "title": "LocalMind",
     "title_en": "LocalMind",
-    "subtitle": "Agent IA local avec protocole MCP (Model Context Protocol)",
-    "subtitle_en": "Local AI Agent with Model Context Protocol (MCP)",
-    "description": "Assistant de développement et d'analyse de code exécuté 100% en local via LMStudio et le protocole standardisé MCP. Permet la manipulation autonome et sécurisée de fichiers sans fuite de code vers le cloud.",
-    "description_en": "Development assistant and code analyzer running 100% locally via LMStudio and the standardized Model Context Protocol (MCP). Enables autonomous, secure file manipulation with zero cloud data exposure.",
-    "badge": "IA Locale & Protocole MCP · Python",
-    "badge_en": "Local AI & MCP Protocol · Python",
+    "subtitle": "Orchestrateur d'agents IA locaux basé sur Model Context Protocol (MCP)",
+    "subtitle_en": "Local AI Agent Framework powered by Model Context Protocol (MCP)",
+    "description": "Framework d'agents IA et d'analyse de code exécuté 100 % en local via LMStudio et le standard ouvert MCP. Permet la manipulation autonome et sandboxée de projets sans aucune fuite de données vers le cloud.",
+    "description_en": "Local AI agent orchestrator and code analyzer running 100% on-premise via LMStudio and the open Model Context Protocol (MCP). Enables autonomous sandboxed workspace operations with zero cloud data leakage.",
+    "architecture": "Serveur et client Python implémentant les primitives MCP (Tools, Resources) connectés aux modèles locaux avec validation d'accès répertoire par répertoire.",
+    "architecture_en": "Python MCP host and tool server connecting local LLM planners to filesystem and shell capabilities with explicit path sandboxing.",
+    "role": "Créateur",
+    "role_en": "Creator",
+    "year": "2026",
+    "category": "ai-tools",
+    "badge": "IA Agentique · MCP",
+    "badge_en": "Agentic AI · MCP",
     "badgeType": "ai",
     "layout": "grid",
-    "stack": [
-      "Python 3.8+",
-      "Model Context Protocol (MCP)",
-      "LMStudio",
-      "Local LLMs",
-      "AST Tooling"
-    ],
+    "stack": ["Python", "MCP Protocol", "Local LLMs", "LMStudio", "FastAPI", "Sandboxing"],
     "securityPoints": [
-      "Confidentialité absolue du code source (Zero-Cloud Data Leakage)",
-      "Contrôle strict des permissions d'accès au système de fichiers local"
+      "Confidentialité totale du code source (Zero-Cloud Data Exposure)",
+      "Contrôle granulaire et sandbox des permissions système"
     ],
     "securityPoints_en": [
-      "Absolute source code confidentiality (Zero-Cloud Data Leakage)",
-      "Strict filesystem access permission gating"
+      "Total source code privacy (Zero-Cloud Data Exposure)",
+      "Granular permission gating and sandboxed tool execution"
     ],
     "githubUrl": "https://github.com/SKJUV/LocalMind"
+  },
+  {
+    "id": "form-ateliers",
+    "title": "ICT4D Ateliers",
+    "title_en": "ICT4D Workshops Platform",
+    "subtitle": "Plateforme d'inscription aux 5 ateliers pratiques & Pass Étudiant (React 19)",
+    "subtitle_en": "Registration platform for 5 hands-on ICT4D workshops & Student Pass",
+    "description": "Application web immersive pour l'inscription des étudiants ICT4D aux ateliers Sécurité, Réseaux, Design UI/UX, Web et Mobile. Génération de Pass Étudiant imprimable et suivi temps réel sur Supabase.",
+    "description_en": "Immersive registration web app for ICT4D students across 5 hands-on tracks (Cybersecurity, Networking, UI/UX, Web, Mobile) with printable Student Pass generation and Supabase persistence.",
+    "architecture": "SPA React 19 + TypeScript + Vite 6 + Tailwind v4 avec animations Framer Motion et base PostgreSQL Supabase protégée par politiques Row Level Security.",
+    "architecture_en": "React 19 + TypeScript + Vite 6 + Tailwind v4 SPA with Framer Motion choreography and Supabase PostgreSQL backed by Row Level Security policies.",
+    "role": "Concepteur & Développeur",
+    "role_en": "Designer & Developer",
+    "year": "2026",
+    "category": "production",
+    "badge": "Communauté · React 19",
+    "badge_en": "Community · React 19",
+    "badgeType": "fullstack",
+    "layout": "grid",
+    "stack": ["React 19", "TypeScript", "Tailwind v4", "Framer Motion", "Supabase RLS", "Vercel"],
+    "securityPoints": [
+      "Politiques Supabase RLS strictes sur les inscriptions et Pass Étudiants",
+      "Validation côté client et contrainte d'unicité des matricules"
+    ],
+    "securityPoints_en": [
+      "Strict Supabase Row Level Security policies on student registrations",
+      "Input validation and unique student ID constraints"
+    ],
+    "githubUrl": "https://github.com/SKJUV/form-ateliers"
+  },
+  {
+    "id": "bethere",
+    "title": "BeThere Studio",
+    "title_en": "BeThere Studio",
+    "subtitle": "Moteur Canvas HD 100% client-side de visuels événementiels (Design MODULIS v3)",
+    "subtitle_en": "100% client-side HD event poster studio (MODULIS v3 Design System)",
+    "description": "Générateur d'affiches haute définition (1080×1440) fonctionnant intégralement dans le navigateur : zéro upload serveur, recadrage tactile/molette, 4 templates visuels et export HD instantané.",
+    "description_en": "High-definition (1080×1440) event poster studio running 100% in the browser: zero server image upload, drag/zoom Canvas engine, 4 curated frames, and instant HD export.",
+    "architecture": "Moteur HTML5 Canvas 2D haute résolution couplé à GSAP et Lenis pour le motion design, garantissant qu'aucune photo utilisateur ne quitte l'appareil.",
+    "architecture_en": "High-DPI HTML5 Canvas 2D engine paired with GSAP and Lenis smooth scrolling, ensuring user photos never leave their device.",
+    "role": "Créateur",
+    "role_en": "Creator",
+    "year": "2026",
+    "category": "ai-tools",
+    "badge": "Privacy-First · Canvas 2D",
+    "badge_en": "Privacy-First · Canvas 2D",
+    "badgeType": "tools",
+    "layout": "grid",
+    "stack": ["TypeScript", "SCSS", "HTML5 Canvas", "GSAP", "Lenis", "Zero-Upload"],
+    "securityPoints": [
+      "Traitement 100 % local côté client : zéro stockage ni fuite de photos",
+      "Validation stricte des fichiers MIME images avant rendu Canvas"
+    ],
+    "securityPoints_en": [
+      "100% local client-side rendering: zero server storage or photo leaks",
+      "Strict MIME image validation before Canvas composition"
+    ],
+    "githubUrl": "https://github.com/SKJUV/bethere"
   },
   {
     "id": "unlocked",
     "title": "Unlocked App",
     "title_en": "Unlocked App",
-    "subtitle": "Authentification Android biométrique & capteurs inertiels",
-    "subtitle_en": "Android Biometric & Inertial Sensor Authentication",
-    "description": "Application native Android explorant des mécanismes de déverrouillage sécurisé combinant données biométriques et analyse de motifs inertiels via l'accéléromètre matériel.",
-    "description_en": "Native Android application exploring secure unlocking mechanisms combining biometric data and inertial gesture patterns via hardware accelerometer.",
-    "badge": "Sécurité Mobile & Capteurs · Android",
-    "badge_en": "Mobile Security & Sensors · Android",
+    "subtitle": "Authentification mobile multi-facteurs par biométrie & accéléromètre",
+    "subtitle_en": "Multi-factor mobile authentication via biometrics & accelerometer",
+    "description": "Application mobile React Native explorant un déverrouillage hybride combinant biométrie matérielle et reconnaissance de signature gestuelle via l'accéléromètre.",
+    "description_en": "React Native mobile security app exploring hybrid authentication combining hardware biometrics and inertial gesture pattern verification.",
+    "role": "Développeur Mobile",
+    "role_en": "Mobile Developer",
+    "year": "2026",
+    "category": "mobile-desktop",
+    "badge": "Mobile Security · Android",
+    "badge_en": "Mobile Security · Android",
     "badgeType": "mobile",
-    "layout": "grid",
-    "stack": [
-      "React Native",
-      "Android SDK",
-      "Biometrics API",
-      "Hardware Accelerometer",
-      "AsyncStorage"
-    ],
+    "layout": "compact",
+    "stack": ["React Native", "TypeScript", "Android Keystore", "Biometrics", "Sensors"],
     "securityPoints": [
-      "Authentification biométrique matérielle (Android Keystore)",
-      "Signature inertielle pour la prévention des attaques par rejeu physique"
+      "Stockage matériel Android Keystore et signature inertielle anti-rejeu"
     ],
     "securityPoints_en": [
-      "Hardware biometric authentication (Android Keystore)",
-      "Inertial signature preventing physical replay attacks"
+      "Android Keystore hardware backing and anti-replay inertial signature"
     ],
     "githubUrl": "https://github.com/SKJUV/unlocked"
   },
   {
     "id": "tp1ct203",
-    "title": "TP203 — Emplois du Temps",
-    "title_en": "TP203 — Timetable Planner",
-    "subtitle": "Application desktop .NET 9 & Avalonia UI multiplateforme",
-    "subtitle_en": "Cross-platform .NET 9 & Avalonia UI desktop application",
-    "description": "Logiciel desktop multiplateforme de planification universitaire, gestion des salles, cours et contraintes horaires avec architecture MVVM rigoureuse.",
-    "description_en": "Cross-platform desktop software for university scheduling, room management, and timetable optimization with strict MVVM architecture.",
-    "badge": "Desktop · .NET 9 MVVM",
-    "badge_en": "Desktop · .NET 9 MVVM",
+    "title": "TP203 & HRMS",
+    "title_en": "TP203 & HRMS",
+    "subtitle": "Logiciels Desktop (.NET 9 Avalonia MVVM) & Architecture Entreprise Java/PostgreSQL",
+    "subtitle_en": "Desktop (.NET 9 Avalonia MVVM) & Java/PostgreSQL Enterprise Systems",
+    "description": "Suite d'ingénierie logicielle universitaire et d'entreprise : planificateur d'emplois du temps multiplateforme en C#/.NET 9 (RBAC 4 rôles) et système RH Java avec modélisation ER complète et JDBC sécurisé.",
+    "description_en": "University & enterprise software engineering suite: cross-platform C#/.NET 9 timetable planner (4-role RBAC) and Java HRMS with full ER modeling and prepared JDBC persistence.",
+    "role": "Architecte & Développeur",
+    "role_en": "Architect & Developer",
+    "year": "2026",
+    "category": "mobile-desktop",
+    "badge": "Desktop & Enterprise",
+    "badge_en": "Desktop & Enterprise",
     "badgeType": "desktop",
     "layout": "compact",
-    "stack": [
-      "C#",
-      ".NET 9",
-      "Avalonia UI",
-      "MVVM Pattern",
-      "REST API"
-    ],
+    "stack": ["C# / .NET 9", "Avalonia UI", "Java", "PostgreSQL", "RBAC"],
     "securityPoints": [
-      "Contrôle d'accès basé sur les rôles (RBAC 4 rôles) et validation des flux"
+      "RBAC 4 rôles, requêtes préparées anti-injection SQL et séparation MVVM"
     ],
     "securityPoints_en": [
-      "Role-based access control (4-role RBAC) and stream validation"
+      "4-role RBAC, prepared SQL statements, and strict MVVM separation"
     ],
     "githubUrl": "https://github.com/SKJUV/tp1ct203"
-  },
-  {
-    "id": "hrms",
-    "title": "HRMS — Architecture Entreprise",
-    "title_en": "HRMS — Enterprise Architecture",
-    "subtitle": "Modélisation de domaine et persistance relationnelle Java",
-    "subtitle_en": "Java Domain Modeling & Relational Persistence",
-    "description": "Système d'ingénierie logicielle d'entreprise avec spécification formelle des exigences, diagrammes ER relationnels complets et persistance JDBC sécurisée.",
-    "description_en": "Enterprise software engineering system with formal requirement specifications, comprehensive ER relational modeling, and secured JDBC persistence.",
-    "badge": "Architecture & Java",
-    "badge_en": "Architecture & Java",
-    "badgeType": "enterprise",
-    "layout": "compact",
-    "stack": [
-      "Java",
-      "PostgreSQL",
-      "JDBC",
-      "Domain Modeling",
-      "ER Diagrams"
-    ],
-    "securityPoints": [
-      "Requêtes préparées anti-injections SQL et intégrité relationnelle stricte"
-    ],
-    "securityPoints_en": [
-      "Prepared statements preventing SQL injections and strict relational integrity"
-    ],
-    "githubUrl": "https://github.com/SKJUV/HRMS"
   }
 ]

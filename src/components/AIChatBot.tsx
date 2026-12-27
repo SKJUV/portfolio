@@ -1,26 +1,32 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { MessageCircle, X, Send, Bot, Sparkles, Loader2 } from "lucide-react";
+import { MessageSquare, X, Send, Bot, Loader2 } from "lucide-react";
 import { useLanguage } from "@/providers/LanguageProvider";
-import type { Project, SecuritySkill, SkillCategory, ProfileCategory } from "@/lib/content";
+import type { Project, SecuritySkill, SkillCategory } from "@/lib/content";
 
 function renderMarkdown(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-zinc-800 font-mono text-xs text-blue-300">$1</code>')
-    .replace(/\*\*(.+?)\*\*/g, "<strong class='font-semibold text-zinc-100'>$1</strong>")
-    .replace(/__(.+?)__/g, "<strong class='font-semibold text-zinc-100'>$1</strong>")
+    .replace(
+      /`([^`]+)`/g,
+      '<code class="px-1.5 py-0.5 rounded bg-[var(--kx-surface-2)] text-[var(--kx-oxide)] font-mono text-xs">$1</code>'
+    )
+    .replace(/\*\*(.+?)\*\*/g, "<strong class='font-bold'>$1</strong>")
+    .replace(/__(.+?)__/g, "<strong class='font-bold'>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replace(/(?<![\w])_(.+?)_(?![\w])/g, "<em>$1</em>")
     .replace(
       /\[([^\]]+)\]\(([^)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline underline-offset-2 hover:text-blue-300">$1</a>'
+      '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[var(--kx-oxide)] underline underline-offset-2">$1</a>'
     )
     .replace(/^[•\-\*]\s+(.+)$/gm, '<li class="ml-3 list-disc">$1</li>')
-    .replace(/(<li>.*<\/li>\n?)+/g, (match) => `<ul class="my-1 space-y-1">${match}</ul>`)
+    .replace(
+      /(<li>.*<\/li>\n?)+/g,
+      (match) => `<ul class="my-1 space-y-1">${match}</ul>`
+    )
     .replace(/\n/g, "<br/>");
 }
 
@@ -38,54 +44,68 @@ interface ChatData {
 function generateLocalResponse(
   question: string,
   data: ChatData,
-  t: (key: string) => string,
-  td: (text: string) => string,
+  td: (text: string, enOverride?: string) => string,
   locale: string
 ): string {
-  const { projects, skills, securitySkills } = data;
+  const { projects, securitySkills } = data;
   const q = question.toLowerCase().trim();
 
   if (/^(salut|hello|hi|hey|bonjour|coucou|yo|bonsoir)/i.test(q)) {
     return locale === "fr"
-      ? "Bonjour ! Je suis l'assistant IA de SINENG KENGNI Juvenal. Comment puis-je vous aider à explorer son travail en cybersécurité et full-stack ?"
-      : "Hello! I am SINENG KENGNI Juvenal's AI assistant. How can I help you explore his work in cybersecurity and full-stack engineering?";
+      ? "Bonjour ! Je suis l'assistant IA de SINENG KENGNI Juvenal (SKJUV). Pose-moi des questions sur ses systèmes Rust, ses plateformes en production (Papyrus, Modulis, PawaSupply) ou ses certifications."
+      : "Hello! I am SINENG KENGNI Juvenal's AI assistant. Ask me about his Rust systems, production platforms (Papyrus, Modulis, PawaSupply), or security credentials.";
   }
 
   if (/qui (es[t\-]|est)|présent|c'est qui|who (is|are)/.test(q)) {
     return locale === "fr"
-      ? "SINENG KENGNI Juvenal est un développeur Full-Stack et passionné de cybersécurité, étudiant à l'Université de Yaoundé 1 et détenteur de 8 certifications d'élite (IBM, Google Cloud)."
-      : "SINENG KENGNI Juvenal is a Full-Stack developer and cybersecurity enthusiast, student at University of Yaoundé 1 with 8 elite certifications from IBM and Google Cloud.";
+      ? "SINENG KENGNI Juvenal (SKJUV) est un Architecte Systèmes & Sécurité Applicative basé à Yaoundé (ICT4D UY1), détenteur de 13 accréditations (Google Cloud, IBM, AWS)."
+      : "SINENG KENGNI Juvenal (SKJUV) is a Systems & Application Security Architect based in Yaoundé (ICT4D UY1) with 13 verified credentials (Google Cloud, IBM, AWS).";
   }
 
   if (/contact|email|mail|linkedin|joindre/.test(q)) {
     return locale === "fr"
-      ? "Vous pouvez contacter Juvenal directement à : **sinengjuvenal@gmail.com** ou via son profil [LinkedIn](https://cm.linkedin.com/in/juvenal-sineng-kengni)."
-      : "You can reach Juvenal directly at: **sinengjuvenal@gmail.com** or via his [LinkedIn](https://cm.linkedin.com/in/juvenal-sineng-kengni).";
+      ? "Tu peux contacter Juvenal à **sinengjuvenal@gmail.com** ou via [LinkedIn](https://cm.linkedin.com/in/juvenal-sineng-kengni)."
+      : "You can reach Juvenal at **sinengjuvenal@gmail.com** or via [LinkedIn](https://cm.linkedin.com/in/juvenal-sineng-kengni).";
   }
 
   if (/projet|project|travaux|works/.test(q)) {
-    const list = projects.slice(0, 4).map((p) => `• **${td(p.title)}** — ${td(p.subtitle)}`).join("\n");
+    const list = projects
+      .slice(0, 5)
+      .map(
+        (p) =>
+          `• **${td(p.title, p.title_en)}** — ${td(p.subtitle, p.subtitle_en)}`
+      )
+      .join("\n");
     return locale === "fr"
-      ? `Voici quelques-uns des projets phares de Juvenal :\n${list}\n\nConsultez la section Projets pour tous les détails !`
-      : `Here are some of Juvenal's featured projects:\n${list}\n\nCheck out the Projects section for full details!`;
+      ? `Voici ses projets majeurs :\n${list}`
+      : `Here are his flagship projects:\n${list}`;
   }
 
   if (/sécurité|security|owasp|pentest|audit/.test(q)) {
-    const secList = securitySkills.slice(0, 3).map((s) => `• **${td(s.title)}** : ${td(s.description)}`).join("\n");
+    const secList = securitySkills
+      .slice(0, 3)
+      .map(
+        (s) =>
+          `• **${td(s.title, s.title_en)}** : ${td(
+            s.description,
+            s.description_en
+          )}`
+      )
+      .join("\n");
     return locale === "fr"
-      ? `Juvenal applique une politique security-first stricte :\n${secList}`
-      : `Juvenal applies strict security-first principles:\n${secList}`;
+      ? `Principes security-first appliqués :\n${secList}`
+      : `Core security-first controls:\n${secList}`;
   }
 
   if (/compétence|skill|stack|techno/.test(q)) {
     return locale === "fr"
-      ? "Stack principale : **Next.js 15, TypeScript, Python, Django, Linux (Manjaro), Docker, OWASP Top 10, Google Gemini AI**."
-      : "Core stack: **Next.js 15, TypeScript, Python, Django, Linux (Manjaro), Docker, OWASP Top 10, Google Gemini AI**.";
+      ? "Stack principale : **Rust (Tokio/PTY), Next.js 15 / TypeScript, Python / Django 5.2, PostgreSQL 17, Docker, MCP Agents & OWASP Top 10**."
+      : "Core stack: **Rust (Tokio/PTY), Next.js 15 / TypeScript, Python / Django 5.2, PostgreSQL 17, Docker, MCP Agents & OWASP Top 10**.";
   }
 
   return locale === "fr"
-    ? "Je peux vous renseigner sur les projets de Juvenal, ses compétences techniques, ses certifications ou ses coordonnées de contact."
-    : "I can assist you with details about Juvenal's projects, technical skills, certifications, or contact information.";
+    ? "Je peux te renseigner sur les projets de Juvenal (Skipper 360, Papyrus, Modulis, PawaSupply, LocalMind), sa stack, ses certifications ou ses coordonnées."
+    : "I can help with Juvenal's projects (Skipper 360, Papyrus, Modulis, PawaSupply, LocalMind), his stack, certifications, or contact details.";
 }
 
 interface AIChatBotProps {
@@ -94,16 +114,20 @@ interface AIChatBotProps {
   securitySkills: SecuritySkill[];
 }
 
-export default function AIChatBot({ projects, skills, securitySkills }: AIChatBotProps) {
-  const { t, td, locale } = useLanguage();
+export default function AIChatBot({
+  projects,
+  skills,
+  securitySkills,
+}: AIChatBotProps) {
+  const { td, locale } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
       content:
         locale === "fr"
-          ? "Bonjour ! Je suis l'assistant IA de Juvenal. Posez-moi des questions sur ses projets, ses compétences ou son parcours."
-          : "Hello! I am Juvenal's AI assistant. Ask me about his projects, skills, or background.",
+          ? "Bonjour ! Je suis l'assistant IA de Juvenal. Pose-moi des questions sur ses projets, son architecture ou son parcours."
+          : "Hello! I am Juvenal's AI assistant. Ask me about his projects, architecture, or background.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -121,9 +145,9 @@ export default function AIChatBot({ projects, skills, securitySkills }: AIChatBo
   }, [isOpen]);
 
   const quickPrompts = [
-    locale === "fr" ? "Tes projets récents ?" : "Recent projects?",
-    locale === "fr" ? "Tes compétences clés ?" : "Core skills?",
-    locale === "fr" ? "Comment te contacter ?" : "How to contact?",
+    locale === "fr" ? "Projets en production ?" : "Production projects?",
+    locale === "fr" ? "Stack technique ?" : "Tech stack?",
+    locale === "fr" ? "Comment le contacter ?" : "How to contact?",
   ];
 
   const handleSend = useCallback(
@@ -148,7 +172,10 @@ export default function AIChatBot({ projects, skills, securitySkills }: AIChatBo
           });
           const data = await res.json();
           if (res.ok && data.response) {
-            setMessages((prev) => [...prev, { role: "assistant", content: data.response }]);
+            setMessages((prev) => [
+              ...prev,
+              { role: "assistant", content: data.response },
+            ]);
             setIsTyping(false);
             return;
           }
@@ -160,58 +187,71 @@ export default function AIChatBot({ projects, skills, securitySkills }: AIChatBo
         }
       }
 
-      // Offline Fallback
       const response = generateLocalResponse(
         msg,
         { projects, skills, securitySkills },
-        t,
         td,
         locale
       );
-      setMessages((prev) => [...prev, { role: "assistant", content: response }]);
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", content: response },
+      ]);
       setIsTyping(false);
     },
-    [input, isTyping, useGemini, messages, projects, skills, securitySkills, t, td, locale]
+    [
+      input,
+      isTyping,
+      useGemini,
+      messages,
+      projects,
+      skills,
+      securitySkills,
+      td,
+      locale,
+    ]
   );
 
   return (
     <>
-      {/* Floating Action Button */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 shadow-xl border border-zinc-800 dark:border-zinc-200 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-200 hover:scale-105 active:scale-95"
+        className="kx-chamfer fixed bottom-20 right-4 lg:bottom-5 lg:right-5 z-50 flex h-11 w-11 lg:h-12 lg:w-12 items-center justify-center rounded-[8px] bg-[var(--kx-oxide)] text-[var(--kx-on-accent)] shadow-xl hover:bg-[var(--kx-ink)] hover:text-[var(--kx-bg)] transition-colors duration-300"
         aria-label={isOpen ? "Fermer le chat" : "Ouvrir l'assistant IA"}
       >
-        {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+        {isOpen ? (
+          <X className="h-5 w-5" />
+        ) : (
+          <MessageSquare className="h-5 w-5" />
+        )}
       </button>
 
-      {/* Chat Window */}
       {isOpen && (
         <div
-          className="fixed bottom-22 right-4 sm:right-6 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] flex-col rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 shadow-2xl backdrop-blur-xl overflow-hidden animate-in slide-in-from-bottom-4 duration-300"
-          style={{ height: "min(520px, calc(100vh - 8rem))" }}
+          className="kx-animate-modal fixed bottom-34 right-4 lg:bottom-20 lg:right-5 z-50 flex w-[380px] max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-[var(--kx-line-strong)] bg-[var(--kx-surface)] shadow-2xl overflow-hidden"
+          style={{ height: "min(500px, calc(100vh - 10rem))" }}
         >
-          {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-zinc-50 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800">
+          {/* Harmonized Console Header */}
+          <div className="flex items-center justify-between px-4 py-3.5 bg-[var(--kx-surface-2)] text-[var(--kx-ink)] border-b border-[var(--kx-line)]">
             <div className="flex items-center gap-3">
-              <div className="w-7 h-7 rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 flex items-center justify-center text-zinc-900 dark:text-white">
-                <Bot className="w-3.5 h-3.5" />
+              <div className="w-8 h-8 rounded-[6px] bg-[var(--kx-oxide)] text-[var(--kx-on-accent)] flex items-center justify-center">
+                <Bot className="w-4 h-4" />
               </div>
               <div>
-                <div className="flex items-center gap-1.5">
-                  <h4 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 font-mono">
-                    SKJUV AI // ASSISTANT
-                  </h4>
-                </div>
-                <p className="text-[10px] text-zinc-400 font-mono">
+                <h4 className="text-xs font-bold font-mono">
+                  SKJUV_AI // ASSISTANT
+                </h4>
+                <p className="text-[10px] text-[var(--kx-ink-2)] font-mono">
                   {useGemini ? "Google Gemini Powered" : "Local Engine"}
                 </p>
               </div>
             </div>
 
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"
+              className="p-1.5 rounded-[4px] border border-[var(--kx-line)] bg-[var(--kx-surface)] hover:border-[var(--kx-oxide)] hover:text-[var(--kx-oxide)] text-[var(--kx-ink)] transition-colors"
               aria-label="Fermer"
             >
               <X className="w-4 h-4" />
@@ -219,17 +259,19 @@ export default function AIChatBot({ projects, skills, securitySkills }: AIChatBo
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs font-mono">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
             {messages.map((msg, i) => (
               <div
                 key={i}
-                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex ${
+                  msg.role === "user" ? "justify-end" : "justify-start"
+                }`}
               >
                 <div
-                  className={`max-w-[85%] rounded px-3.5 py-2.5 leading-relaxed text-xs ${
+                  className={`max-w-[85%] rounded-[8px] px-3.5 py-2.5 leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-zinc-950 dark:bg-white text-white dark:text-zinc-950"
-                      : "bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-200"
+                      ? "bg-[var(--kx-oxide)] text-[var(--kx-on-accent)] font-semibold"
+                      : "bg-[var(--kx-surface-2)] border border-[var(--kx-line)] text-[var(--kx-ink)]"
                   }`}
                   dangerouslySetInnerHTML={
                     msg.role === "assistant"
@@ -244,7 +286,7 @@ export default function AIChatBot({ projects, skills, securitySkills }: AIChatBo
 
             {isTyping && (
               <div className="flex justify-start">
-                <div className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded px-3 py-2 flex items-center gap-2 text-zinc-500 font-mono">
+                <div className="bg-[var(--kx-surface-2)] border border-[var(--kx-line)] rounded-[8px] px-3.5 py-2 flex items-center gap-2 text-[var(--kx-ink-2)] font-mono">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span className="text-[11px]">THINKING...</span>
                 </div>
@@ -254,38 +296,41 @@ export default function AIChatBot({ projects, skills, securitySkills }: AIChatBo
           </div>
 
           {/* Quick Prompts */}
-          <div className="px-3 py-2 border-t border-zinc-200 dark:border-zinc-800 flex gap-1.5 overflow-x-auto">
+          <div className="px-3 py-2 border-t border-[var(--kx-line)] flex gap-1.5 overflow-x-auto">
             {quickPrompts.map((p, idx) => (
               <button
                 key={idx}
+                type="button"
                 onClick={() => handleSend(p)}
-                className="shrink-0 text-[10px] font-mono px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+                className="shrink-0 text-[11px] font-mono px-2.5 py-1 rounded-[4px] border border-[var(--kx-line)] bg-[var(--kx-surface-2)] text-[var(--kx-ink-2)] hover:border-[var(--kx-oxide)] hover:text-[var(--kx-oxide)] transition-colors"
               >
                 {p}
               </button>
             ))}
           </div>
 
-          {/* Input Form */}
+          {/* Input */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleSend();
             }}
-            className="p-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 flex items-center gap-2"
+            className="p-3 border-t border-[var(--kx-line)] bg-[var(--kx-surface-2)] flex items-center gap-2"
           >
             <input
               ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder={locale === "fr" ? "Poser une question..." : "Ask a question..."}
-              className="flex-1 px-3 py-1.5 rounded border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 text-xs font-mono placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-400 transition-all"
+              placeholder={
+                locale === "fr" ? "Poser une question..." : "Ask a question..."
+              }
+              className="flex-1 px-3 py-2 rounded-[6px] border border-[var(--kx-line)] bg-[var(--kx-surface)] text-[var(--kx-ink)] text-xs placeholder:text-[var(--kx-ink-2)]/60 focus:outline-none focus:border-[var(--kx-oxide)]"
             />
             <button
               type="submit"
               disabled={!input.trim() || isTyping}
-              className="p-2 rounded bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 disabled:opacity-30 transition-colors"
+              className="p-2.5 rounded-[6px] bg-[var(--kx-oxide)] text-[var(--kx-on-accent)] disabled:opacity-35 transition-colors"
               aria-label="Envoyer"
             >
               <Send className="w-3.5 h-3.5" />
