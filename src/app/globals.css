@@ -209,6 +209,17 @@
     background-color: var(--sj-emerald);
     color: var(--sj-on-accent);
   }
+
+  /* High-contrast visible keyboard focus across all interactive controls */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--sj-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 }
 
 /* =========================================================
