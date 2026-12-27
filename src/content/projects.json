@@ -270,7 +270,7 @@
     "badgeType": "tools",
     "layout": "grid",
     "stack": ["Python Stdlib", "JSON Index", "CLI", "Cameroon ICT Law", "Open Data"],
-    "releaseTag": "v1.0.0",
+    "releaseTag": "v1.0.1",
     "installCmd": "pip install git+https://github.com/SKJUV/egova-cli.git && egova --stats",
     "securityPoints": [
       "Zéro dépendance externe (stdlib Python uniquement) : surface supply-chain nulle",
@@ -281,7 +281,7 @@
       "Offline-verifiable structured regulatory corpus"
     ],
     "githubUrl": "https://github.com/SKJUV/egova-cli",
-    "liveUrl": "https://github.com/SKJUV/egova-cli/releases/tag/v1.0.0"
+    "liveUrl": "https://github.com/SKJUV/egova-cli/releases/tag/v1.0.1"
   },
   {
     "id": "localmind",

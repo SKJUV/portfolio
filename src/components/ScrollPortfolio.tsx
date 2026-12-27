@@ -134,7 +134,7 @@ export default function ScrollPortfolio({
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -10px 0px" }
     );
 
     nodes.forEach((n) => observer.observe(n));
@@ -234,6 +234,32 @@ export default function ScrollPortfolio({
             </a>
           </div>
         </div>
+
+        {/* Mobile/Tablet Chapter Rail */}
+        <nav
+          aria-label="Chapter navigation"
+          className="flex lg:hidden items-center gap-1 overflow-x-auto pt-2 mt-2 border-t border-[var(--kx-line)] no-scrollbar"
+        >
+          {CHAPTERS.slice(1).map((ch) => {
+            const isActive = activeChapter === ch.id;
+            return (
+              <a
+                key={ch.id}
+                href={`#${ch.id}`}
+                className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${
+                  isActive
+                    ? "bg-[var(--kx-oxide-soft)] text-[var(--kx-oxide)] border border-[var(--kx-oxide-border)]"
+                    : "text-[var(--kx-ink-2)] hover:text-[var(--kx-ink)] border border-transparent"
+                }`}
+              >
+                <span className="font-mono text-[10px] opacity-60 mr-1">
+                  {ch.num}
+                </span>
+                {isFr ? ch.fr : ch.en}
+              </a>
+            );
+          })}
+        </nav>
       </header>
 
       {/* =========================================================
@@ -687,7 +713,7 @@ export default function ScrollPortfolio({
                           rel="noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--kx-ink)] text-[var(--kx-bg)] px-3 py-1.5 text-xs font-semibold hover:bg-[var(--kx-oxide)] hover:text-[var(--kx-on-accent)] transition-colors"
                         >
-                          {project.releaseTag ? "Release" : "Live"}
+                          {project.liveUrl.includes("/releases/") ? "Release" : "Live"}
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
